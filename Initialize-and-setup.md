@@ -48,4 +48,48 @@ public class MainActivity : AppCompatActivity
 		CrossMediaManager.Current.Init(this);
 	}
 }
+```## **IMPORTANT**
+**Android:**
+
+* This library will automatically request the following permissions: `AccessWifiState`, `AccessNetworkState`, `Internet`, `ForegroundService` and `WakeLock`. You do not need to add them to your AndroidManifest.
+* Your app must target Android SDK v28 or higher
+* This library uses ExoPlayer for video playback. This requires that you enable the following
+* Dex tool to D8: `<AndroidDexTool>d8</AndroidDexTool>`
+* Optional enable R8 Linker to make code smaller: `<AndroidLinkTool>r8</AndroidLinkTool>`
+* Aapt2 build tools: `<AndroidUseAapt2>true</AndroidUseAapt2>`
+* Disable multi-dex when using D8 and R8 with AAPT2. Your code should be small enough with those.
+
+**iOS:**
+
+* In order for the audio to contiunue to play in the background you have to add the 'Audio, Airplay and Picture in Picture Background mode' and 'Background fetch' to your Info.plist
+
+```xml
+<key>UIBackgroundModes</key>
+<array>
+	<string>audio</string>
+	<string>fetch</string>
+</array>
 ```
+
+* If you are playing audio from a http resource you have to take care of [ATS](https://developer.xamarin.com/guides/ios/platform_features/introduction_to_ios9/ats/). Optionally you can disable this for playing media. Add the following to your info.plist:
+
+```xml
+<key>NSAppTransportSecurity</key>
+<dict>
+	<key>NSAllowsArbitraryLoadsInMedia</key>
+	<true/>
+</dict>
+```
+
+If you want to disable more you could add: `NSAllowsLocalNetworking` or even `NSAllowsArbitraryLoads` to disable all checks.
+
+* If you want to display a artwork/cover that is embedded into an MP3 file, make sure that you use ID3 v2.3 (not v2.4).
+
+**UWP:**
+
+* In the Package.appxmanifest under capabilities you need to select: "Background Media Playback", "Internet"
+* Optionally add "Music Library" and "Videos Library" as well if you use that
+
+**Tizen:**
+
+* You must request `http://tizen.org/privilege/internet`, `http://tizen.org/privilege/mediastorage`, and `http://tizen.org/privilege/externalstorage` privileges
