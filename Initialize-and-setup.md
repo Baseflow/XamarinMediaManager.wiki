@@ -48,7 +48,9 @@ public class MainActivity : AppCompatActivity
 		CrossMediaManager.Current.Init(this);
 	}
 }
-```## **IMPORTANT**
+```
+
+## **IMPORTANT**
 **Android:**
 
 * This library will automatically request the following permissions: `AccessWifiState`, `AccessNetworkState`, `Internet`, `ForegroundService` and `WakeLock`. You do not need to add them to your AndroidManifest.
