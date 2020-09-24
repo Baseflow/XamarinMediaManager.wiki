@@ -6,7 +6,7 @@ Welcome to the XamarinMediaManager wiki!
 | ------------------- | :-----------: | :------------------: |:------------------: |
 |.Net Standard|Yes|2.0+|MediaManager|
 |Xamarin.Forms|Yes|3.2+|MediaManager|
-|Xamarin.Android|Yes|API 16+|ExoPlayer|
+|Xamarin.Android|Yes|API 16+|ExoPlayer
 |Xamarin.iOS|Yes|iOS 10+|AVPlayer|
 |Xamarin.Mac|Yes|3.0+|AVPlayer|
 |Xamarin.tvOS|Yes|10.0+|AVPlayer|
