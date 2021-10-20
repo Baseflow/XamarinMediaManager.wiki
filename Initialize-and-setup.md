@@ -91,6 +91,7 @@ If you want to disable more you could add: `NSAllowsLocalNetworking` or even `NS
 
 * In the Package.appxmanifest under capabilities you need to select: "Background Media Playback", "Internet"
 * Optionally add "Music Library" and "Videos Library" as well if you use that
+* The target minimum Windows 10 version in the project properties must be set to **10.0; Build: 17763**. If not, the VS wuoldn't properly resolve a version of NuGet package.
 
 **Tizen:**
 
